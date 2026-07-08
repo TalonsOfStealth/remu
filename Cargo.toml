@@ -1,6 +1,10 @@
 [package]
 name = "remu"
-version = "0.1.0"
+version = "1.0.0"
 edition = "2024"
 
 [dependencies]
+config = "0.15.25"
+console = "0.16.4"
+rand = "0.10.2"
+rodio = "0.22.2"
