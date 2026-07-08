@@ -39,11 +39,10 @@ fn main() {
     println!("Loading config...");
 
     // Find config location. Will only work with XDG, fix later?
-    let config_dir: String;
-    match env::var("XDG_CONFIG_HOME") {
-        Ok(path) => config_dir = path + "/remu/",
-        Err(_) => panic!("Could not find XDG_CONFIG_HOME"),
-    }
+    let config_dir: String = match env::var("XDG_CONFIG_HOME") {
+        Ok(path) => path + "/remu/",
+        Err(_) => String::from("remu_config/"),
+    };
 
     // Create config file if none exists
     let _ = fs::create_dir_all(&config_dir);
