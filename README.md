@@ -30,7 +30,7 @@ rustup update
 
 </details>
 
-#### Building for non-Windows
+#### Building
 
 ```
 git clone https://github.com/TalonsOfStealth/remu.git
@@ -38,17 +38,7 @@ cd remu
 cargo build --releases --locked
 ```
 
-The binary file should now be `remu` in `remu/target/release/`.
-
-#### Building for Windows
-
-```
-git clone https://github.com/TalonsOfStealth/remu.git
-cd remu
-cargo build --profile release-windows --locked
-```
-
-The executable file should now be `remu.exe` in `remu/target/release-windows/`.
+The binary file should now be `remu` or `remu.exe` in `remu/target/release/`.
 
 > [!NOTE]
 > REMU has not been tested on any system but Linux. If you run into an issue please report it.
