@@ -4,6 +4,7 @@ use {
         cell::RefCell,
         cell::Ref,
         fs::File,
+        cmp,
     },
     rodio::Decoder,
     crate::types,
@@ -94,7 +95,7 @@ pub fn play_from_key(player: &rodio::Player, state: &mut types::AppState, music_
         },
         _ => {
             let mut files: Vec<usize> = Vec::new();
-            for i in 0..node.children.len() {
+            for i in 0..cmp::min(node.children.len(), 64) {
                 if music_nodes[node.children[i]].borrow().children.len() == 0 { files.push(i); }
             }
             if files.len() == 0 { return; }
