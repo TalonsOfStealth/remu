@@ -1,26 +1,26 @@
 use {
     std::{
+        cell::{
+            Ref,
+            RefCell,
+        },
+        cmp,
         env,
-        fs,
-        path::Path,
         ffi::OsStr,
+        fs,
         io::{
             self,
             Write,
         },
+        path::Path,
+        rc::Rc,
         sync::mpsc::{
             self,
             Receiver,
             TryRecvError,
         },
-        rc::Rc,
         thread,
         time,
-        cell::{
-            RefCell,
-            Ref,
-        },
-        cmp,
     },
     config::Config,
     console::{

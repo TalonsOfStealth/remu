@@ -1,13 +1,13 @@
 use {
     std::{
-        rc::Rc,
-        cell::RefCell,
         cell::Ref,
-        fs::File,
+        cell::RefCell,
         cmp,
+        fs::File,
+        rc::Rc,
     },
-    rodio::Decoder,
     crate::types,
+    rodio::Decoder,
 };
 
 pub fn key_to_path(music_nodes: &Vec<Rc<RefCell<types::MusicTreeNode>>>, key: &str, max_length: usize) -> String {
