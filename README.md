@@ -7,6 +7,8 @@ REMU (Rust Enviromental MUsic) is a music player that runs in your terminal. The
 
 ## Installation
 
+All versions of REMU require a [Nerd Font](https://www.nerdfonts.com/) to properly render. The program is usable without one, but you will see invalid characters instead of play symbols.
+
 ### Linux
 
 You can download the release binary from the [releases](https://github.com/TalonsOfStealth/remu/releases) page.
