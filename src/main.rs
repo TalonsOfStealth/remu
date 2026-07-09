@@ -169,6 +169,8 @@ fn draw_ui(music_nodes: &mut Vec<Rc<RefCell<types::MusicTreeNode>>>, term: &cons
         Some((y, x)) => (y, x),
         None => (7,19)
     };
+    // If display is too small, don't render, but don't crash
+    if size.0 < 7 || size.1 < 19 { return Ok(()); }
     let path: String = util::key_to_path(music_nodes, state.working_key.as_str(), size.1.into());
     
     term.clear_screen()?;
