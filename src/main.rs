@@ -281,10 +281,16 @@ fn scan_dir(dir: &Path, music_nodes: &mut Vec<Rc<RefCell<types::MusicTreeNode>>>
             if path.read_dir()?.count() != 0 {
                 // Add node for dir
                 music_nodes.push(types::MusicTreeNode::new(path.file_name().unwrap().to_str().expect(constants::NON_UTF_FILE_ERROR).to_string()));
+                let node_count: usize = music_nodes.len();
                 // Mark as child
                 music_nodes[address].borrow_mut().children.push(music_nodes.len() - 1);
                 // Recurse through directory
                 scan_dir(&path, music_nodes, music_nodes.len() - 1)?;
+                // If node count hasn't changed, there is nothing of intrest in this dir
+                if node_count == music_nodes.len() {
+                    music_nodes.pop();
+                    music_nodes[address].borrow_mut().children.pop();
+                }
             }
         } else if !path.extension().is_none_or(|x: &OsStr| 
             x.to_str().expect(constants::NON_UTF_FILE_ERROR).to_lowercase().as_str() != "flac" &&

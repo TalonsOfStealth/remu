@@ -88,9 +88,10 @@ pub fn play_from_key(player: &rodio::Player, state: &mut types::AppState, music_
         Err(_) => return,
     };
     let node: Ref<'_, types::MusicTreeNode> = music_nodes[node_index].borrow();
+    let mut key: String;
     match node.children.len() {
         0 => {
-            state.playing_key = new_key;
+            key = new_key;
             state.set_loop_one();
         },
         _ => {
@@ -99,8 +100,8 @@ pub fn play_from_key(player: &rodio::Player, state: &mut types::AppState, music_
                 if music_nodes[node.children[i]].borrow().children.len() == 0 { files.push(i); }
             }
             if files.len() == 0 { return; }
-            state.playing_key = new_key;
-            state.playing_key.push(index_to_char(&files[rand::random_range(0..files.len())]));
+            key = new_key;
+            key.push(index_to_char(&files[rand::random_range(0..files.len())]));
             state.set_shuffle();
             state.set_loop_all();
         },
@@ -109,13 +110,17 @@ pub fn play_from_key(player: &rodio::Player, state: &mut types::AppState, music_
     let mut current_node: usize = 0;
     let mut path: String = music_nodes[0].borrow().name.clone();
     path.push('/');
-    for c in state.playing_key.chars() {
+    for c in key.chars() {
         current_node = music_nodes[current_node].borrow().children[char_to_index(&c)];
         path += music_nodes[current_node].borrow().name.as_str();
         if music_nodes[current_node].borrow().children.len() != 0 { path.push('/'); }
     }
 
-    let source = Decoder::try_from(File::open(path).unwrap()).unwrap();
+    let source = match Decoder::try_from(File::open(path).unwrap()) {
+        Ok(x) => x,
+        Err(_) => return,
+    };
+    state.playing_key = key;
     player.clear();
     player.append(source);
     player.play();
